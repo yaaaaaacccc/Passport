@@ -1,0 +1,17 @@
+本固件自带的点阵和屏幕初始化表来自下列上游。完整许可证在 assets/licenses/ 和上游仓库。
+
+文泉驿微米黑 0.2.0-beta
+Copyright 2008-2009 The WenQuanYi Project Board of Trustees and Qianqian Fang
+基于 Google Droid（2006-2008 Google, Steve Matteson / Ascender）
+双许可中选用 Apache License 2.0
+https://downloads.sourceforge.net/project/wqy/wqy-microhei/0.2.0-beta/wqy-microhei-0.2.0-beta.tar.gz
+
+Noto Sans
+Copyright 2010-2020 Google Inc. and Google LLC
+SIL Open Font License 1.1
+https://github.com/notofonts/latin-greek-cyrillic
+
+ST7789P3 厂商初始化表
+Copyright (c) 2026 FoloToy
+MIT License
+https://github.com/FoloToy/ai-passport/blob/e85197d56abe92c35a1cfb84fad85fba2545c9cc/components/bsp/src/bsp_display.c

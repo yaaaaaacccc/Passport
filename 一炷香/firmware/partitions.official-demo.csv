@@ -1,0 +1,8 @@
+# 官方演示固件分区，来源：
+# https://github.com/FoloToy/ai-passport/blob/e85197d56abe92c35a1cfb84fad85fba2545c9cc/partitions.csv
+# 这不是本机现场读数。历史说法「APP 0x10000 大小 0x300000」与本表偏移相同、长度不同。
+# 两者都未核实。这里只给链接器一个候选加载地址。不要烧录，不要擦除。
+# Name, Type, SubType, Offset, Size, Flags
+nvs, data, nvs, 0x9000, 0x6000,
+phy_init, data, phy, 0xf000, 0x1000,
+factory, app, factory, 0x10000, 0x7f0000,

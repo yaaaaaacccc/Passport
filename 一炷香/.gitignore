@@ -1,0 +1,11 @@
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+host/preview
+host/test_yzx
+host/*.o
+*.ppm
+preview-frames/
+.cache/

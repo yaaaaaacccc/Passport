@@ -1,0 +1,5 @@
+ash-smoke-v2
+command: make test
+./host/test_yzx
+ok
+exit:0

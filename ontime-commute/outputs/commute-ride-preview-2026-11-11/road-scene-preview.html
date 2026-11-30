@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>准点上班｜连续通勤主界面草图</title>
+<style>
+:root{--ink:#173247;--muted:#617a89;--paper:#f4f7f8;--card:#fff;--line:#d8e3e8;--accent:#e8782f;--teal:#168a8a;--green:#36b37e;--red:#ef5d54;--gold:#efb946}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eaf2f3,#f7f5ef);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink)}
+.page{max-width:1120px;margin:0 auto;padding:26px 22px 36px}header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}header .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--teal);font-weight:700;text-transform:uppercase}h1{font-size:25px;line-height:1.25;margin:5px 0 0}header p{max-width:580px;color:var(--muted);font-size:14px;margin:0;line-height:1.6}.tag{border:1px solid #cbdade;background:#ffffffa8;border-radius:999px;padding:8px 12px;color:#56717f;font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(380px,490px) minmax(310px,1fr);gap:22px;align-items:start}.preview-card,.info-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 36px #28485b12}.preview-card{padding:18px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.toolbar strong{font-size:14px}.toolbar small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.segmented{display:flex;background:#edf3f4;padding:3px;border-radius:11px;gap:2px}.segmented button,.scene-row button{border:0;cursor:pointer;font:inherit}.segmented button{padding:8px 10px;border-radius:8px;background:transparent;color:#55707e;font-size:12px}.segmented button.active{background:#fff;color:#143549;box-shadow:0 1px 4px #1a40551c;font-weight:700}
+.device{width:fit-content;margin:0 auto;padding:11px;border-radius:27px;background:linear-gradient(145deg,#253c49,#152b38);box-shadow:inset 0 1px 1px #ffffff50,0 12px 28px #18384b30}.screen-wrap{width:360px;height:480px;border-radius:13px;overflow:hidden;background:#b7dfe6;border:1px solid #9cb0b5}canvas{display:block;width:360px;height:480px;image-rendering:auto}.hardware{display:flex;justify-content:center;align-items:center;gap:17px;margin:12px auto 4px}.hardware button{height:36px;min-width:53px;padding:0 13px;border:1px solid #d1dfe4;background:#f7fafb;border-radius:11px;color:#224254;font-weight:700;cursor:pointer}.hardware button.brake{min-width:112px;background:#fff1e8;border-color:#f3c8ad;color:#9c5128;touch-action:none;user-select:none}.hardware button:active{transform:translateY(1px);filter:brightness(.96)}.helptext{text-align:center;color:var(--muted);font-size:11px;line-height:1.55;margin:8px 2px 0}
+.side{display:grid;gap:14px}.info-card{padding:17px 18px}.info-card h2{font-size:15px;margin:0 0 12px}.info-card p{font-size:13px;line-height:1.65;color:#526b79;margin:7px 0}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{border:1px solid #e0e9ec;border-radius:12px;padding:10px 11px;background:#fbfdfd}.stat label{display:block;color:#78909a;font-size:11px;margin-bottom:4px}.stat strong{font-size:16px;letter-spacing:-.02em}.stat em{font-style:normal;font-size:11px;color:#6a818b;margin-left:3px}.scene-row{display:flex;gap:7px;flex-wrap:wrap}.scene-row button{background:#edf3f4;color:#496574;border-radius:9px;padding:8px 11px;font-size:12px}.scene-row button.active{background:#d9eeee;color:#126d71;box-shadow:inset 0 0 0 1px #9bcece;font-weight:700}.lights{display:flex;gap:7px;margin-top:10px}.lights button{flex:1;border:1px solid #dbe5e9;background:#fff;border-radius:9px;padding:8px;font-size:12px;cursor:pointer;color:#526b79}.lights button.active.red{background:#fff0ef;color:#ba3e39;border-color:#f0b3af}.lights button.active.green{background:#eaf8f0;color:#19734d;border-color:#a9dec0}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px;color:#6d828c;font-size:11px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--red)}.dot.green{background:var(--green)}.dot.gold{background:var(--gold)}.callout{border-left:3px solid var(--teal);padding:3px 0 3px 11px;margin-top:12px!important;color:#375867!important}.foot{margin-top:17px;color:#728893;font-size:11px;line-height:1.6}.kbd{font-family:ui-monospace,monospace;background:#edf2f3;border:1px solid #d8e2e5;border-radius:5px;padding:1px 5px;color:#355264}
+@media(max-width:800px){.page{padding:16px 12px}.layout{grid-template-columns:1fr}.preview-card{max-width:490px;margin:auto;width:100%}header{align-items:flex-start;flex-direction:column}header p{margin-top:7px}.tag{white-space:normal}.device{transform:scale(.88);transform-origin:top center;margin-bottom:-57px}.toolbar{align-items:flex-start;flex-direction:column}.segmented{width:100%}.segmented button{flex:1}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div><div class="eyebrow">GAME UI STUDY · 240 × 320</div><h1>准点上班｜连续通勤主界面草图</h1></div>
+  <div class="tag">动画概念预览 · 非固件截图 · 数值均为首轮草案</div>
+</header>
+<div class="layout">
+<section class="preview-card">
+  <div class="toolbar">
+    <div><strong>选择交通工具预览</strong><small>切换模式后，速度、距离、路况随之改变</small></div>
+    <div class="segmented" role="group" aria-label="交通工具">
+      <button data-vehicle="car">汽车</button><button data-vehicle="ebike" class="active">电动车</button><button data-vehicle="walk">步行</button>
+    </div>
+  </div>
+  <div class="device"><div class="screen-wrap"><canvas id="screen" width="240" height="320" aria-label="持续滚动的通勤道路游戏主画面"></canvas></div></div>
+  <div class="hardware" aria-label="预览控制">
+    <button id="left" title="向左绕行">← 左</button>
+    <button id="brake" class="brake" title="按住制动；红灯停稳后，绿灯亮时再按确认起步">按住制动</button>
+    <button id="right" title="向右绕行">右 →</button>
+  </div>
+  <p class="helptext">也可用键盘 <span class="kbd">←</span> / <span class="kbd">→</span> 换位、按住 <span class="kbd">空格</span> 制动；停在红灯前后，绿灯时再按空格起步。道路滚动与剩余距离是示意动画。</p>
+</section>
+<aside class="side">
+  <section class="info-card">
+    <h2>当前交通工具参数</h2>
+    <div class="profile-grid">
+      <div class="stat"><label>巡航速度</label><strong id="speedStat">24</strong><em>km/h</em></div>
+      <div class="stat"><label>本模式行程</label><strong id="routeStat">10.0</strong><em>km</em></div>
+      <div class="stat"><label>理想行程时间</label><strong>约 75</strong><em>秒</em></div>
+      <div class="stat"><label>信号灯预告</label><strong id="warnStat">30</strong><em>m</em></div>
+    </div>
+    <p id="vehicleNote">非机动车道灵活穿行；注意车门、路障、坑洼和突然进入车道的行人。</p>
+  </section>
+  <section class="info-card">
+    <h2>路况场景切换</h2>
+    <div class="scene-row" role="group" aria-label="路况场景">
+      <button data-scene="traffic">普通车流</button><button data-scene="light" class="active">红绿灯路口</button><button data-scene="work">施工路段</button>
+    </div>
+    <div class="lights" role="group" aria-label="信号灯状态">
+      <button id="redBtn" class="active red">红灯状态</button><button id="greenBtn">绿灯状态</button>
+    </div>
+    <div class="legend"><span><i class="dot"></i>停车等待</span><span><i class="dot green"></i>放行继续</span><span><i class="dot gold"></i>障碍接近</span></div>
+    <p class="callout">确认键按住制动。红灯停在线前，绿灯亮后再次确认起步；闯红灯只加时间和违规，不会直接结束。</p>
+  </section>
+  <section class="info-card">
+    <h2>屏幕排版说明</h2>
+    <p><strong>顶部：</strong>剩余距离做最大信息，右侧显示游戏时钟与当前交通工具；细进度条表达离公司多远。</p>
+    <p><strong>中部：</strong>道路始终占主体。地平线、车道线、路边标记持续滚动；车辆/障碍从远处出现并逐渐放大。</p>
+    <p><strong>底部：</strong>只保留左右绕行与确认制动提示，不放路线列表或长段规则文字。</p>
+    <p class="foot">工程目标为 240×320 竖屏、连续刷新约 20 FPS。当前图形是排版/运动草图，车辆素材、字体大小、速度手感和实际帧率仍需真机验证。</p>
+  </section>
+</aside>
+</div>
+</div>
+<script>
+(() => {
+  const profiles = {
+    car: { name: '汽车', speed: 42, route: 17500, warn: 60, brakeRate: 19, accel: 24, color: '#e66f4f', note: '机动车道行驶；速度较快、制动距离长，注意前车急刹、公交并线、施工封挡和坑洼。', type: 'car' },
+    ebike: { name: '电动车', speed: 24, route: 10000, warn: 30, brakeRate: 24, accel: 30, color: '#23a6a6', note: '非机动车道灵活穿行；注意车门、路障、坑洼和突然进入车道的行人。', type: 'bike' },
+    walk: { name: '步行', speed: 4.8, route: 2000, warn: 12, brakeRate: 10, accel: 12, color: '#e5a83c', note: '走人行道、小巷与斑马线；侧身绕行人群、围挡和水坑，过街等行人灯。', type: 'walk' }
+  };
+  const ctx = document.getElementById('screen').getContext('2d');
+  const state = { vehicle: 'ebike', scene: 'light', light: 'red', lane: 0, speed: 24, distance: 10000, elapsed: 0, scroll: 0, brake: false, atStop: false, lightDepth: 0.23, violation: 0, flash: 0 };
+  const $ = s => document.querySelector(s);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function formatClock(seconds) {
+    const total = 8 * 3600 + 30 * 60 + seconds;
+    const h = Math.floor(total / 3600) % 24, m = Math.floor(total / 60) % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  }
+  function updateInfo() {
+    const p = profiles[state.vehicle];
+    $('#speedStat').textContent = p.speed;
+    $('#routeStat').textContent = (p.route / 1000).toFixed(1);
+    $('#warnStat').textContent = p.warn;
+    $('#vehicleNote').textContent = p.note;
+    document.querySelectorAll('[data-vehicle]').forEach(b => b.classList.toggle('active', b.dataset.vehicle === state.vehicle));
+    document.querySelectorAll('[data-scene]').forEach(b => b.classList.toggle('active', b.dataset.scene === state.scene));
+    $('#redBtn').classList.toggle('active', state.light === 'red');
+    $('#greenBtn').classList.toggle('active', state.light === 'green');
+    $('#redBtn').classList.toggle('red', state.light === 'red');
+    $('#greenBtn').classList.toggle('green', state.light === 'green');
+  }
+  function resetRun() {
+    const p = profiles[state.vehicle];
+    state.speed = p.speed; state.distance = p.route; state.elapsed = 0; state.scroll = 0; state.lane = 0; state.brake = false; state.atStop = false; state.lightDepth = 0.23; state.violation = 0; state.flash = 0;
+  }
+  document.querySelectorAll('[data-vehicle]').forEach(b => b.addEventListener('click', () => { state.vehicle = b.dataset.vehicle; resetRun(); updateInfo(); }));
+  document.querySelectorAll('[data-scene]').forEach(b => b.addEventListener('click', () => { state.scene = b.dataset.scene; state.atStop = false; state.brake = false; updateInfo(); }));
+  $('#redBtn').addEventListener('click', () => { state.light = 'red'; state.scene = 'light'; updateInfo(); });
+  $('#greenBtn').addEventListener('click', () => { state.light = 'green'; state.scene = 'light'; updateInfo(); });
+  $('#left').addEventListener('click', () => { state.lane = clamp(state.lane - 1, -1, 1); });
+  $('#right').addEventListener('click', () => { state.lane = clamp(state.lane + 1, -1, 1); });
+  const brake = $('#brake');
+  function confirmDown(e) {
+    if (e) e.preventDefault();
+    if (state.atStop) {
+      if (state.scene === 'light' && state.light === 'green') { state.atStop = false; state.lightDepth = 0.23; state.speed = 0; }
+      return;
+    }
+    state.brake = true;
+  }
+  function confirmUp() { state.brake = false; }
+  brake.addEventListener('pointerdown', e => { confirmDown(e); if (brake.setPointerCapture) brake.setPointerCapture(e.pointerId); });
+  ['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(name => brake.addEventListener(name, confirmUp));
+  window.addEventListener('keydown', e => {
+    if (['ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
+    if (e.code === 'ArrowLeft' && !e.repeat) state.lane = clamp(state.lane - 1, -1, 1);
+    if (e.code === 'ArrowRight' && !e.repeat) state.lane = clamp(state.lane + 1, -1, 1);
+    if (e.code === 'Space' && !e.repeat) confirmDown(e);
+  });
+  window.addEventListener('keyup', e => { if (e.code === 'Space') confirmUp(); });
+  window.addEventListener('blur', confirmUp);
+
+  function project(t) {
+    t = clamp(t, 0, 1);
+    const depth = Math.pow(t, 1.35);
+    return { y: 67 + depth * 253, half: 9 + depth * 122, cx: 120 + Math.sin(state.scroll * 0.22 + t * 1.6) * 5 * depth, scale: 0.18 + depth * 1.05 };
+  }
+  function pathPoly(points, fill, stroke) {
+    ctx.beginPath(); ctx.moveTo(points[0][0], points[0][1]);
+    for (let i=1;i<points.length;i++) ctx.lineTo(points[i][0], points[i][1]);
+    ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  function roundRect(x,y,w,h,r,fill,stroke) {
+    const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
+  }
+  function drawBackdrop() {
+    const sky = ctx.createLinearGradient(0,0,0,100); sky.addColorStop(0,'#98d4e1'); sky.addColorStop(1,'#d9edf0'); ctx.fillStyle=sky; ctx.fillRect(0,0,240,118);
+    ctx.fillStyle='#f5d895'; ctx.beginPath(); ctx.arc(192,38,13,0,Math.PI*2); ctx.fill();
+    const buildings=[[0,75,24,42],[18,63,20,54],[40,78,17,39],[183,70,18,47],[201,58,22,59],[222,80,18,37]];
+    buildings.forEach((b,i)=>{const shift=(state.scroll*4+i*31)%22; const x=b[0]-(i<3?shift:-shift); ctx.fillStyle=i%2?'#88aeb3':'#7199a2'; ctx.fillRect(x,b[1],b[2],b[3]); ctx.fillStyle='#d8ece8'; for(let yy=b[1]+7;yy<b[1]+b[3]-4;yy+=11) for(let xx=x+4;xx<x+b[2]-3;xx+=9) ctx.fillRect(xx,yy,3,4);});
+    ctx.fillStyle='#77a988'; ctx.fillRect(0,104,240,22);
+    for(let i=0;i<5;i++){const x=(i*58-(state.scroll*9)%58+58)%240; ctx.fillStyle=i%2?'#568c69':'#659b70'; ctx.beginPath();ctx.arc(x,109+(i%2)*4,15,Math.PI,0);ctx.fill();}
+  }
+  function drawRoad() {
+    const top=project(0), bot=project(1);
+    pathPoly([[top.cx-top.half,top.y],[top.cx+top.half,top.y],[bot.cx+bot.half,320],[bot.cx-bot.half,320]],'#3e474c');
+    pathPoly([[0,104],[top.cx-top.half,top.y],[bot.cx-bot.half,320],[0,320]],'#7daf88');
+    pathPoly([[top.cx+top.half,top.y],[240,104],[240,320],[bot.cx+bot.half,320]],'#7daf88');
+    const leftTop=top.cx-top.half, rightTop=top.cx+top.half;
+    ctx.strokeStyle='#f5e4b2';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(leftTop,top.y);ctx.lineTo(bot.cx-bot.half,320);ctx.moveTo(rightTop,top.y);ctx.lineTo(bot.cx+bot.half,320);ctx.stroke();
+    const offset=(state.scroll*0.82)%1;
+    for(let i=-1;i<12;i++){
+      const t=(i/11+offset/11+1)%1; if(t<0.02) continue; const q=project(t); const dashH=3+q.scale*13, dashW=1+q.scale*2.1;
+      for(const sign of [-1,1]){const x=q.cx+sign*q.half/3; roundRect(x-dashW/2,q.y-dashH/2,dashW,dashH,1,'#e7e4d2');}
+    }
+    for(let i=0;i<8;i++){
+      const t=((i/8+(state.scroll*0.72)%1)+1)%1; const q=project(t); const h=3+q.scale*7; const w=2+q.scale*2;
+      for(const side of [-1,1]){const x=q.cx+side*(q.half+5+q.scale*5);roundRect(x-w/2,q.y-h,w,h,2,(i%2?'#f5ead1':'#f7cf62'));}
+    }
+    if(state.scene==='light') drawCrosswalk(state.lightDepth);
+  }
+  function drawCrosswalk(t) {
+    const q=project(t); const stripeH=2+q.scale*3; const count=6; const width=q.half*1.65;
+    for(let i=0;i<count;i++){ctx.fillStyle='#f5f4e8';ctx.globalAlpha=.55;ctx.fillRect(q.cx-width/2+i*(width/count),q.y-stripeH/2,width/count*.52,stripeH);}
+    ctx.globalAlpha=1;
+  }
+  function drawTrafficLight() {
+    if(state.scene!=='light') return;
+    const t=state.lightDepth; const q=project(t); const x=q.cx+q.half+4; const y=q.y-22*q.scale;
+    ctx.strokeStyle='#475860';ctx.lineWidth=Math.max(1,2*q.scale);ctx.beginPath();ctx.moveTo(x,y+18*q.scale);ctx.lineTo(x,y+42*q.scale);ctx.stroke();
+    const w=9*q.scale+3,h=22*q.scale+5; roundRect(x-w/2,y-h,w,h,3*q.scale,'#223640','#d4e0df');
+    const colors={red:'#ef5d54',yellow:'#edbc4d',green:'#43ba7b'};
+    ['red','yellow','green'].forEach((c,i)=>{ctx.beginPath();ctx.arc(x,y-h+5*q.scale+i*6.2*q.scale,1.65*q.scale+0.2,0,Math.PI*2);ctx.fillStyle=state.light===c?colors[c]:'#52666c';ctx.fill();});
+  }
+  function drawCar(x,y,w,h,color) {
+    ctx.save();ctx.translate(x,y);pathPoly([[-w*.45,h*.48],[-w*.5,-h*.15],[-w*.34,-h*.48],[w*.34,-h*.48],[w*.5,-h*.15],[w*.45,h*.48]],color);
+    roundRect(-w*.31,-h*.24,w*.62,h*.28,2,'#b8d6d8');roundRect(-w*.35,h*.28,w*.18,h*.10,1,'#ffd76e');roundRect(w*.17,h*.28,w*.18,h*.10,1,'#ffd76e');
+    ctx.fillStyle='#202c32';ctx.fillRect(-w*.52,-h*.08,w*.11,h*.25);ctx.fillRect(w*.41,-h*.08,w*.11,h*.25);ctx.restore();
+  }
+  function drawCone(x,y,s) {
+    ctx.fillStyle='#f0a43a';ctx.beginPath();ctx.moveTo(x,y-10*s);ctx.lineTo(x-6*s,y+4*s);ctx.lineTo(x+6*s,y+4*s);ctx.closePath();ctx.fill();ctx.fillStyle='#fff1d8';ctx.fillRect(x-4*s,y-1*s,8*s,2*s);ctx.fillStyle='#b76b2f';ctx.fillRect(x-7*s,y+4*s,14*s,3*s);
+  }
+  function drawHazard() {
+    const p=profiles[state.vehicle]; const t=.23+((state.scroll*.095)%0.67); const q=project(t); const lane=state.scene==='work'?0.55:Math.sin(state.scroll*.11)>.15?0:-1; const x=q.cx+lane*q.half*.54; const w=8+q.scale*17,h=11+q.scale*25;
+    if(state.scene==='work') {drawCone(x-w*.38,q.y,q.scale);drawCone(x+w*.38,q.y+1,q.scale);ctx.fillStyle='#f7d36c';ctx.fillRect(x-w*.55,q.y+4*q.scale,w*1.1,2*q.scale);}
+    else if(p.type==='walk'){ctx.fillStyle='#bb874d';ctx.beginPath();ctx.ellipse(x,q.y,w*.5,h*.36,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f3ca91';ctx.beginPath();ctx.arc(x,q.y-h*.38,w*.23,0,Math.PI*2);ctx.fill();}
+    else drawCar(x,q.y,w,h,state.vehicle==='car'?'#6d91a5':'#df7653');
+  }
+  function drawPlayer() {
+    const p=profiles[state.vehicle]; const q=project(.88); const laneX=q.cx+state.lane*q.half*.58; const y=260;
+    ctx.fillStyle='#1b2930';ctx.globalAlpha=.26;ctx.beginPath();ctx.ellipse(laneX,y+12,17,6,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+    if(p.type==='car'){
+      const w=27,h=38;pathPoly([[laneX-w*.42,y+h*.48],[laneX-w*.5,y-h*.12],[laneX-w*.36,y-h*.48],[laneX+w*.36,y-h*.48],[laneX+w*.5,y-h*.12],[laneX+w*.42,y+h*.48]],'#d95d4e');roundRect(laneX-w*.31,y-h*.26,w*.62,h*.31,4,'#a7d2d7');roundRect(laneX-w*.31,y+2,w*.62,8,3,'#b8453e');roundRect(laneX-w*.39,y+h*.30,6,4,1,'#ffd36c');roundRect(laneX+w*.17,y+h*.30,6,4,1,'#ffd36c');
+    } else if(p.type==='bike') {
+      ctx.strokeStyle='#1d3941';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(laneX,y+9,5,9,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(laneX,y-9,5,9,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle=p.color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(laneX,y+8);ctx.lineTo(laneX-5,y);ctx.lineTo(laneX+5,y-5);ctx.lineTo(laneX,y-8);ctx.stroke();ctx.fillStyle='#203943';ctx.beginPath();ctx.arc(laneX,y-12,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f4c85d';ctx.beginPath();ctx.arc(laneX+4,y-13,2.2,0,Math.PI*2);ctx.fill();
+    } else {
+      ctx.strokeStyle='#316b68';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(laneX,y-4);ctx.lineTo(laneX,y+9);ctx.moveTo(laneX,y+9);ctx.lineTo(laneX-6,y+17);ctx.moveTo(laneX,y+9);ctx.lineTo(laneX+6,y+17);ctx.moveTo(laneX,y+1);ctx.lineTo(laneX-6,y+6);ctx.moveTo(laneX,y+1);ctx.lineTo(laneX+7,y+4);ctx.stroke();ctx.fillStyle='#efc28c';ctx.beginPath();ctx.arc(laneX,y-10,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#405d78';ctx.beginPath();ctx.arc(laneX,y-12,5,Math.PI,Math.PI*2);ctx.fill();
+    }
+  }
+  function drawHUD() {
+    const p=profiles[state.vehicle];
+    roundRect(7,6,226,43,9,'rgba(20,43,54,.91)');
+    ctx.fillStyle='#9ec2c9';ctx.font='8px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText('距公司',15,18);
+    const km=(state.distance/1000).toFixed(state.distance<1000?2:1);
+    ctx.fillStyle='#ffffff';ctx.font='bold 16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText(state.distance<=0?'已到达':km+' km',14,38);
+    ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='bold 14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText(formatClock(state.elapsed),224,23);
+    ctx.fillStyle='#bed5d9';ctx.font='8px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText(p.name+'  '+state.speed.toFixed(0)+' km/h',224,39);ctx.textAlign='left';
+    roundRect(8,52,224,4,2,'rgba(255,255,255,.65)');const progress=clamp(1-state.distance/p.route,0,1);roundRect(8,52,224*progress,4,2,'#45c19a');
+    const warning=state.atStop?(state.light==='red'?'已停稳 · 等待绿灯':'绿灯已亮 · 确认起步'):state.scene==='light'?(state.light==='red'?'前方红灯 · 停止线 '+p.warn+' m':'前方绿灯 · 注意通过'):state.scene==='work'?'前方施工 · 左右绕行':'车流接近 · 保持观察';
+    roundRect(10,61,220,17,6,state.scene==='light'&&state.light==='red'?'rgba(151,51,48,.9)':state.scene==='work'?'rgba(148,99,34,.9)':'rgba(31,87,91,.88)');ctx.fillStyle='#fff';ctx.font='bold 8px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText(warning,17,73);
+    roundRect(9,289,222,22,7,'rgba(17,39,48,.79)');ctx.fillStyle='#e5f0ef';ctx.font='7px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText('← 绕行',19,303);ctx.textAlign='center';ctx.fillText('确认  制动 / 绿灯起步',120,303);ctx.textAlign='right';ctx.fillText('绕行 →',222,303);ctx.textAlign='left';
+    if(state.atStop||(state.brake&&state.speed<1)) {roundRect(63,245,114,22,7,'rgba(21,47,58,.88)');ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 9px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText(state.atStop?(state.light==='red'?'停稳 · 等待绿灯':'绿灯 · 确认起步'):'已制动',120,259);ctx.textAlign='left';}
+    if(state.violation>0&&state.flash>0){roundRect(59,92,122,25,7,'rgba(153,45,41,.92)');ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 10px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText('闯灯 +时间惩罚',120,108);ctx.textAlign='left';}
+    if(state.distance<=0){roundRect(38,132,164,52,11,'rgba(19,47,57,.94)');ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText('到达公司',120,154);ctx.font='9px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.fillText('本局道路结束 · 进入结算',120,171);ctx.textAlign='left';}
+  }
+  function draw() {
+    ctx.clearRect(0,0,240,320);drawBackdrop();drawRoad();drawTrafficLight();drawHazard();drawPlayer();drawHUD();
+  }
+  function update(dt) {
+    const p=profiles[state.vehicle];
+    if(state.atStop) state.speed=0;
+    else if(state.brake) {
+      state.speed=Math.max(0,state.speed-p.brakeRate*dt);
+      if(state.scene==='light'&&state.light==='red'&&state.lightDepth>.46&&state.speed<.4) state.atStop=true;
+    } else state.speed=Math.min(p.speed,state.speed+p.accel*dt);
+    const factor=state.speed/Math.max(.1,p.speed);
+    if(!state.atStop) state.scroll+=dt*factor*1.05;
+    state.elapsed+=dt*20;
+    if(state.distance>0&&state.speed>0.15&&!state.atStop) state.distance=Math.max(0,state.distance-(state.speed/3.6)*20*dt);
+    if(state.scene==='light'&&!state.atStop&&factor>0) {
+      state.lightDepth+=dt*.075*factor;
+      if(state.lightDepth>=.84) {
+        if(state.light==='red') { state.violation++; state.flash=1.7; state.elapsed+=120; }
+        state.lightDepth=.23;
+      }
+    }
+    if(state.flash>0) state.flash=Math.max(0,state.flash-dt);
+  }
+  let last=performance.now();
+  function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame);}
+  document.querySelectorAll('[data-vehicle]').forEach(()=>{});
+  updateInfo();resetRun();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

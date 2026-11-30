@@ -1,0 +1,138 @@
+# 一炷香 · 样式契约
+# status 保持 draft：用户已确认燃烧页基准构图，样式契约于 2026-11-18 批准。
+status: approved
+project-id: yi-zhu-xiang
+updated: 2026-11-18
+platform:
+  name: FoloToy AI Passport
+  orientation: portrait
+  aspect_ratio: "3:4"
+  reference_size: { width: 240, height: 320 }
+  safe_area: { top: 12, right: 12, bottom: 12, left: 12 }
+  typography_safe_area: { top: 10, right: 10, bottom: 10, left: 10 }
+  notes: >
+    无触摸、无刘海。实体键在屏幕外。界面不得绘制手机外框、底部手势条
+    或营销海报大标题。燃烧主通道 x=100-140, y=20-240 禁止放卡片与粗进度条。
+
+theme:
+  name: quiet-incense-desk
+  mood: 安静、留白、案头仪式
+  complexity: 极低
+  material: 平面插画，纸感青绿，无厚重材质纹理
+  light: 柔和顶光，无硬投影；皿下仅一层很淡的接触影
+  icon_perspective: 正面平视，几乎无透视
+
+colors:
+  paper: "#E1EAE3"
+  field: "#F2F5F0"
+  title: "#1A3F31"
+  secondary: "#5E7268"
+  stick-dark: "#7A442C"
+  stick-light: "#A18763"
+  ash: "#606046"
+  ash-light: "#CBBBA4"
+  dish-glaze: "#89A495"
+  dish-shadow: "#455E53"
+  dish-sand: "#D0CEB6"
+  smoke: "#DDE1DD"
+  row-selected: "#E1E9DF"
+  ember: "#E08A3C"
+  ember-core: "#F3C07A"
+  disabled: "#A8B5AE"
+  warning: "#8A4F38"
+
+tokens:
+  color:
+    background-paper: "#E1EAE3"
+    background-field: "#F2F5F0"
+    text-primary: "#1A3F31"
+    text-secondary: "#5E7268"
+    incense-body: "#7A442C"
+    incense-highlight: "#A18763"
+    incense-ash: "#606046"
+    dish-rim: "#89A495"
+    dish-inner: "#D0CEB6"
+    smoke-wisp: "#DDE1DD"
+    selection-row: "#E1E9DF"
+    ember-glow: "#E08A3C"
+    action-primary: "#1A3F31"
+  spacing:
+    xs: 4
+    sm: 8
+    md: 12
+    lg: 20
+    xl: 28
+  motion:
+    ignite-ms: 800
+    smoke-fade-ms: 1000
+    burnout-smoke-ms: 1500
+    ember-flicker-ms: 180
+
+typography:
+  font-family: "Noto Serif CJK SC"
+  fallback-strategy: >
+    生图不直接写中文。所有标题、状态与时间数字在 240×320 画布上后期排版。
+  title:
+    size: 16
+    weight: regular
+    color: "#1A3F31"
+    usage: 待燃页顶栏「一炷香」
+  body:
+    size: 14
+    weight: regular
+    color: "#5E7268"
+    usage: 操作提示、状态「已暂停」「一炷香已尽」
+  numeral:
+    size: 14
+    weight: regular
+    color: "#5E7268"
+    usage: 燃烧页剩余时间，对比低于香本身
+  duration:
+    size: 20
+    weight: regular
+    color: "#1A3F31"
+    usage: 设时页与待燃页的分钟数
+  min-size: 14
+  stroke: none
+  shadow: none
+
+geometry:
+  corner-radius:
+    none: 0
+    soft: 6
+    dish: 48
+  stroke:
+    none: 0
+    hairline: 1
+  incense:
+    axis-x: 120
+    dish-y: [248, 292]
+    tip-y-full: 96
+    tip-y-burned: 276
+    shaft-width: 3
+  smoke-corridor:
+    x: [100, 140]
+    y: [20, 240]
+  button-height: 0
+  icon-size: 16
+
+components:
+  on-screen-buttons: 不绘制。操作仅由实体键完成，必要时用一行低对比文字提示。
+  cards: 本产品主屏不使用卡片。清音页可用无描边浅底选中行，圆角 6。
+  progress: 香体缩短即进度，禁止另画条形或环形进度条。
+  navigation: 无底部导航、无返回箭头图标。
+  modal: P0 不使用弹窗。熄灭靠长按，无需确认框。
+
+states:
+  default: 燃烧中，有火芯与烟，底栏可选剩余时间。
+  igniting: 0.8 秒，火芯已亮、烟初起，香仍接近满长。
+  paused: 无火无烟，香长冻结，底栏「已暂停」。
+  burned-out: 仅余灰 stub 或皿中残灰，残烟最多再留 1.5 秒。
+  setting: 满长未燃香，强调分钟数字。
+  idle: 满长未燃香，无火无烟。
+
+effects:
+  smoke: 1-2 条低对比细缕，左右摆幅 6-12px，慢。
+  ember: 尖端 2-3 像素暖橙微闪，面积很小。
+  dish-shadow: 软、低、不对称不得超过皿宽。
+  no-glow-bloom: 禁止大面积光晕、镜头光斑、粒子爆炸。

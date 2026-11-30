@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>准点上班｜固件道路界面交互预览</title>
+<style>
+:root{--ink:#173247;--muted:#607783;--paper:#f3f6f5;--card:#fff;--line:#d9e3e5;--teal:#168a8a;--green:#36b37e;--red:#ef5d54;--gold:#efb946}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e7eef0,#f6f4ed);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink)}
+main{max-width:1060px;margin:0 auto;padding:24px 18px 34px}header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:700;color:var(--teal)}h1{font-size:24px;line-height:1.3;margin:5px 0 0}.note{font-size:12px;color:#59727f;background:#ffffffaa;border:1px solid #cedbdd;border-radius:99px;padding:8px 12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(380px,480px) minmax(300px,1fr);gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 32px #17324712;padding:17px}.device-card{display:flex;flex-direction:column;align-items:center}.switches{width:100%;display:flex;gap:6px;margin-bottom:14px}.switches button,.scene button,.light-controls button,.actions button,.controls button{font:inherit;cursor:pointer;border:1px solid #d6e1e4;background:#f5f8f8;color:#456271;border-radius:9px;padding:8px 11px}.switches button{flex:1;font-size:13px}.switches button.active,.scene button.active{background:#d9eeee;color:#126d71;border-color:#9bcece;font-weight:700}.device{padding:10px;border-radius:25px;background:linear-gradient(145deg,#243e4b,#132a37);box-shadow:inset 0 1px 1px #ffffff45,0 12px 24px #17324730}.screen{width:360px;height:480px;border-radius:12px;overflow:hidden;background:#dcecf0;border:1px solid #9eb2b7}.screen canvas{width:360px;height:480px;display:block}.controls{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:13px}.controls button{min-width:68px;height:38px;font-size:13px;font-weight:700}.controls button.confirm{min-width:146px;background:#fff2e9;border-color:#efc9b1;color:#9d512b;touch-action:none;user-select:none}.subhint{font-size:11px;color:#71848b;line-height:1.55;text-align:center;margin:8px 0 0}.side{display:grid;gap:13px}.card h2{font-size:15px;margin:0 0 10px}.card p{font-size:13px;line-height:1.65;color:#506976;margin:7px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{border:1px solid #e1e9eb;border-radius:11px;background:#fbfdfd;padding:9px 10px}.stat small{display:block;color:#718891;font-size:11px;margin-bottom:4px}.stat strong{font-size:16px}.stat em{font-style:normal;color:#70848d;font-size:11px;margin-left:4px}.scene,.light-controls,.actions{display:flex;gap:7px;flex-wrap:wrap}.scene button,.light-controls button,.actions button{font-size:12px}.light-controls{margin-top:9px}.light-controls button.active.red{background:#fff0ef;border-color:#efb4b0;color:#ae403a}.light-controls button.active.yellow{background:#fff8e5;border-color:#ead28c;color:#8a6619}.light-controls button.active.green{background:#e9f8ef;border-color:#a8dcbf;color:#1e704e}.actions{margin-top:10px}.actions button:first-child{background:#fff1ee;border-color:#f2c2bc;color:#9e4942}.key{font-family:ui-monospace,monospace;background:#eef2f3;border:1px solid #d8e2e4;border-radius:5px;padding:1px 5px;color:#355264}.callout{border-left:3px solid var(--teal);padding-left:10px!important;color:#355867!important}.small{font-size:11px!important;color:#71848b!important}.legend{display:flex;gap:12px;flex-wrap:wrap;color:#6d8189;font-size:11px;margin-top:9px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:5px}.dot.red{background:var(--red)}.dot.green{background:var(--green)}
+@media(max-width:760px){main{padding:15px 10px 26px}.layout{grid-template-columns:1fr}.device-card{max-width:480px;width:100%;margin:auto}.screen{width:300px;height:400px}.screen canvas{width:300px;height:400px}header{align-items:flex-start;flex-direction:column}.note{white-space:normal}.controls{gap:6px}.controls button{min-width:58px}.controls button.confirm{min-width:130px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="eyebrow">ESP-IDF / LVGL · 240 × 320</div><h1>准点上班｜滚动马路界面预览</h1></div>
+  <div class="note">按当前 ride_view.c 排版重绘 · 交互草图，非实机截图</div>
+</header>
+<div class="layout">
+  <section class="card device-card">
+    <div class="switches" role="group" aria-label="交通工具">
+      <button data-vehicle="car" class="active">汽车</button><button data-vehicle="ebike">电动车</button><button data-vehicle="walk">步行</button>
+    </div>
+    <div class="device"><div class="screen"><canvas id="screen" width="240" height="320" aria-label="240乘320连续滚动道路游戏画面"></canvas></div></div>
+    <div class="controls" aria-label="驾驶按键">
+      <button id="left">← 左</button><button id="confirm" class="confirm">按住确认：制动 / 起步</button><button id="right">右 →</button>
+    </div>
+    <p class="subhint">键盘也可操作：<span class="key">←</span>/<span class="key">→</span> 换位，按住 <span class="key">Space</span> 制动；红灯停稳后切到绿灯，再按确认起步。</p>
+  </section>
+  <aside class="side">
+    <section class="card">
+      <h2>当前模式与参数</h2>
+      <div class="stats">
+        <div class="stat"><small>巡航速度</small><strong id="speedStat">42</strong><em>km/h</em></div>
+        <div class="stat"><small>本局路程</small><strong id="distanceStat">17.5</strong><em>km</em></div>
+        <div class="stat"><small>碰撞时间惩罚</small><strong id="collisionStat">+120</strong><em>游戏秒</em></div>
+        <div class="stat"><small>红灯违规惩罚</small><strong id="redStat">+120</strong><em>游戏秒</em></div>
+      </div>
+      <p id="vehicleNote">汽车：机动车道；注意前车、施工物和路口信号。</p>
+      <p class="small">预览速度/距离采用当前 ride_logic.c 配置；模拟动画用于看布局和操作反馈，不替代固件运行。</p>
+    </section>
+    <section class="card">
+      <h2>切换路况</h2>
+      <div class="scene" role="group" aria-label="路况场景">
+        <button data-scene="traffic" class="active">普通车流</button><button data-scene="light">信号灯路口</button><button data-scene="work">施工路段</button>
+      </div>
+      <div class="light-controls" role="group" aria-label="设置信号灯颜色">
+        <button data-light="red" class="active red">红灯</button><button data-light="yellow">黄灯</button><button data-light="green">绿灯</button>
+      </div>
+      <div class="actions"><button id="collisionDemo">演示同车道碰撞</button><button id="avoidDemo">演示换道避让</button><button id="reset">重置本局</button></div>
+      <div class="legend"><span><i class="dot"></i>障碍接近</span><span><i class="dot red"></i>制动 / 违规</span><span><i class="dot green"></i>绿灯放行</span></div>
+    </section>
+    <section class="card">
+      <h2>当前界面结构</h2>
+      <p><strong>顶部：</strong>距公司、剩余距离、游戏时钟和速度；细进度条显示本局完成度。</p>
+      <p><strong>路面：</strong>城市天际线、透视车道、滚动标线、路边设施；障碍从远处逐渐放大。步行模式使用右侧人行道。</p>
+      <p><strong>底部：</strong>左/右换位与确认制动、绿灯起步提示；道路是画面主体。</p>
+      <p class="callout">这份草图按当前 C 绘制参数还原画面比例和 HUD，尚未在 ESP32 屏幕上验证帧率、字形大小或实际手感。</p>
+    </section>
+  </aside>
+</div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const canvas = document.getElementById('screen');
+  const ctx = canvas.getContext('2d');
+  const profiles = {
+    car: {name:'汽车', speed:42, route:17500, collision:120, red:120, brake:19, accel:24, approach:3800, hazard:2500, slow:.45, note:'汽车：机动车道；注意前车、施工物和路口信号。'},
+    ebike: {name:'电动车', speed:24, route:10000, collision:90, red:90, brake:24, accel:30, approach:4000, hazard:2200, slow:.55, note:'电动车：非机动车道；注意车门、行人、坑洼和路障。'},
+    walk: {name:'步行', speed:4.8, route:2000, collision:60, red:60, brake:10, accel:12, approach:4200, hazard:3000, slow:.60, note:'步行：沿人行道和斑马线；留意人群、围挡和行人灯。'}
+  };
+  const state = {
+    vehicle:'car', scene:'traffic', lightColor:'red', lightActive:false, lightProgress:0, lightStoppedOnce:false,
+    speed:42, distance:17500, elapsedMs:0, penaltySec:0, scroll:0, lane:1, laneVisual:256,
+    brake:false, stopped:false, finished:false, hazardActive:true, hazardLane:2, hazardKind:'vehicle',
+    hazardProgress:220, hazardElapsedMs:550, hazardDuration:2500, hazardWaitMs:0,
+    collisionFlash:0, violationFlash:0, collisions:0, violations:0, perfects:0, lightEventElapsed:0
+  };
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const $=selector=>document.querySelector(selector);
+  const hex=(v)=>'#'+v.toString(16).padStart(6,'0');
+  function poly(points,fill,stroke){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
+  function rect(x,y,w,h,color,r=0){if(w<=0||h<=0)return;ctx.fillStyle=color;if(r>0){ctx.beginPath();const q=Math.min(r,w/2,h/2);ctx.moveTo(x+q,y);ctx.arcTo(x+w,y,x+w,y+h,q);ctx.arcTo(x+w,y+h,x,y+h,q);ctx.arcTo(x,y+h,x,y,q);ctx.arcTo(x,y,x+w,y,q);ctx.closePath();ctx.fill();}else ctx.fillRect(x,y,w,h);}
+  function text(value,x,y,size=14,color='#fff',align='left',weight=400){ctx.fillStyle=color;ctx.font=`${weight} ${size}px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif`;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(value,x,y);}
+  function roadY(depth){const d=clamp(depth,0,1000);return 92+d*d*228/1000000;}
+  function roadHalf(depth){return 9+clamp(depth,0,1000)*88/1000;}
+  function laneX(laneQ8,depth){const half=roadHalf(depth);if(state.vehicle==='walk'){const spread=2+clamp(depth,0,1000)*4/1000;return 120+half+9+(laneQ8-256)*spread/256;}return 120+(laneQ8-256)*half*2/(256*3);}
+  function drawBackdrop(){
+    rect(0,0,240,320,'#dcecf0');rect(0,0,240,99,'#a8d8e3');rect(0,86,240,26,'#8cafb2');rect(188,22,20,20,'#f3cf76',10);
+    const xs=[0,18,41,63,159,180,202,222,236],ws=[18,20,18,17,18,20,20,18,16],ys=[64,54,69,61,68,55,63,72,59],cols=['#789aa3','#86a9ae','#688e99'];
+    const drift=Math.floor(state.scroll/4)%24;
+    for(let i=0;i<9;i++){let shift=Math.floor(drift*(i%3+1)/3),bx=i<4?xs[i]-shift:xs[i]+shift;if(bx < -ws[i])bx+=240+ws[i];if(bx>240)bx-=240+ws[i];rect(bx,ys[i],ws[i],110-ys[i],cols[i%3]);for(let wy=ys[i]+8;wy<105;wy+=13)for(let wx=bx+4;wx<bx+ws[i]-3;wx+=9)rect(wx,wy,3,4,'#d8e9e7');}
+    rect(0,108,240,18,'#77a988');const grove=Math.floor(state.scroll)%58;for(let i=0;i<5;i++){const gx=(i*58-grove+58)%240;rect(gx,106+(i%2)*4,8,13,'#568c69',4);rect(gx+7,109+(i%2)*3,8,10,'#659b70',4);}
+  }
+  function drawRoad(){
+    const topY=92,topHalf=roadHalf(0),bottomHalf=roadHalf(1000),leftTop=120-topHalf,rightTop=120+topHalf,leftBottom=120-bottomHalf,rightBottom=120+bottomHalf;
+    poly([[0,108],[leftTop,topY],[leftBottom,320],[0,320]],'#7daf88');poly([[rightTop,topY],[240,108],[240,320],[rightBottom,320]],'#7daf88');
+    const outerLTop=leftTop-2,outerLBottom=leftBottom-22,outerRTop=rightTop+2,outerRBottom=rightBottom+22;
+    poly([[outerLTop,topY],[leftTop,topY],[leftBottom,320],[outerLBottom,320]],'#b9bdb2');poly([[rightTop,topY],[outerRTop,topY],[outerRBottom,320],[rightBottom,320]],'#b9bdb2');
+    poly([[leftTop,topY],[rightTop,topY],[rightBottom,320],[leftBottom,320]],'#3e474c');
+    poly([[leftTop,topY],[leftTop+2,topY],[leftBottom+4,320],[leftBottom,320]],'#f5e4b2');poly([[rightTop-2,topY],[rightTop,topY],[rightBottom,320],[rightBottom-4,320]],'#f5e4b2');
+    const offset=Math.floor(state.scroll)%150;
+    for(let i=-1;i<8;i++){const depth=(i*150+offset+1000)%1000;if(depth<45)continue;const y=roadY(depth),half=roadHalf(depth),dh=1+depth*8/1000,dw=1+depth*2/1000;for(const side of [-1,1]){const x=120+side*half/3;rect(x-dw/2,y-dh/2,dw,dh,'#e7e4d2',1);}}
+    const markerOffset=Math.floor(state.scroll/2)%190;
+    for(let i=0;i<6;i++){const depth=(i*190+markerOffset+1000)%1000,y=roadY(depth),half=roadHalf(depth),h=3+depth*8/1000,w=2+depth*2/1000,c=i%2?'#f5ead1':'#f7cf62';for(const side of [-1,1]){const x=120+side*(half+4+depth*5/1000);rect(x-w/2,y-h,w,h,c,1);}}
+  }
+  function drawCrosswalk(){if(!state.lightActive)return;const d=state.lightProgress,y=roadY(d),half=roadHalf(d),sh=1+d*4/1000,width=half*3/2,left=120-width/2,stripeW=width/9;for(let i=0;i<6;i++)rect(left+i*(width/6),y-sh/2,stripeW/2,sh,'#f5f4e8');}
+  function drawSignal(){
+    if(!state.lightActive)return;const d=state.lightProgress,y=roadY(d),half=roadHalf(d),x=120+half+7+d*7/1000,scale=100+d*100/1000,bw=5+scale*9/100,bh=10+scale*20/100;
+    rect(x-1,y-bh-4,2,bh+12,'#475860');rect(x-bw/2,y-bh-8,bw,bh,'#223640',2);
+    const rad=1+scale*2/100,lamp=['#52666c','#52666c','#52666c'];lamp[state.lightColor==='red'?0:state.lightColor==='yellow'?1:2]=state.lightColor==='red'?'#ef5d54':state.lightColor==='yellow'?'#efb946':'#36b37e';for(let i=0;i<3;i++)rect(x-rad,y-bh-5+i*(rad*2+1),rad*2,rad*2,lamp[i],rad);
+  }
+  function drawCone(x,y,scale){const w=4+scale*7/100,h=6+scale*12/100;poly([[x,y-h],[x-w/2,y],[x+w/2,y]],'#f0a43a');rect(x-w/3,y-h/3,w*2/3,2,'#fff1d8');rect(x-w/2-1,y,w+2,2+scale*3/100,'#b76b2f',1);}
+  function drawHazard(){
+    if(!state.hazardActive)return;const d=state.hazardProgress,y=roadY(d),laneQ8=state.hazardLane*256,x=laneX(laneQ8,d),scale=20+d*105/1000,w=6+scale*17/100,h=8+scale*24/100;
+    if(state.hazardKind==='work'){drawCone(x-w/3,y,scale);drawCone(x+w/3,y,scale);rect(x-w/2,y+2,w,2+scale*2/100,'#f7d36c');}
+    else if(state.hazardKind==='person'){rect(x-w/3,y-h/2,w*2/3,h/2,'#bb874d',2);rect(x-w/4,y-h/2-w/4,w/2,w/2,'#f3ca91',20);}
+    else if(state.hazardKind==='puddle'){rect(x-w/2,y-h/4,w,h/3,'#70b8c8',8);}
+    else{rect(x-w/2,y-h/2,w,h,state.vehicle==='car'?'#698ea2':'#df7653',3);rect(x-w/3,y-h/3,w*2/3,h/4,'#b8d6d8',2);rect(x-w/2,y+h/3,w/4,2+scale/70,'#ffd76e',1);rect(x+w/4,y+h/3,w/4,2+scale/70,'#ffd76e',1);}
+  }
+  function drawPlayer(){
+    const x=laneX(state.laneVisual,850),y=260,shadow=state.vehicle==='walk'?16:state.vehicle==='ebike'?22:34;rect(x-shadow/2,y+17,shadow,8,'#22333a',5);
+    if(state.vehicle==='car'){
+      poly([[x-15,y+15],[x-12,y-14],[x,y-20]],'#d95d4e');poly([[x+15,y+15],[x+12,y-14],[x,y-20]],'#d95d4e');rect(x-15,y-1,30,18,'#d95d4e',5);rect(x-9,y-12,18,13,'#a7d2d7',4);rect(x-9,y+4,18,7,'#b8453e',2);rect(x-12,y+12,5,4,'#ffd36c',1);rect(x+7,y+12,5,4,'#ffd36c',1);rect(x-17,y-4,3,9,'#202c32',1);rect(x+14,y-4,3,9,'#202c32',1);
+    }else if(state.vehicle==='ebike'){
+      rect(x-6,y-1,5,18,'#203943',4);rect(x+2,y-1,5,18,'#203943',4);rect(x-2,y+1,4,3,'#168a8a',1);rect(x-2,y-6,4,10,'#168a8a',1);rect(x-7,y-7,14,3,'#168a8a',1);rect(x-3,y-15,7,7,'#203943',4);rect(x+1,y-16,3,3,'#f4c85d',3);
+    }else{
+      rect(x-2,y-3,4,13,'#405d78',2);rect(x-3,y-12,6,7,'#efc28c',4);rect(x-5,y-9,10,2,'#405d78',1);rect(x-4,y+8,3,10,'#316b68',1);rect(x+1,y+8,3,10,'#316b68',1);rect(x-6,y-1,5,2,'#316b68',1);rect(x+1,y-3,6,2,'#316b68',1);
+    }
+    if(state.brake||state.stopped){rect(x-9,y+10,5,3,'#ef5d54',1);rect(x+4,y+10,5,3,'#ef5d54',1);}
+  }
+  function clockText(){const total=8*3600+30*60+Math.floor(state.elapsedMs/1000*20+state.penaltySec),h=Math.floor(total/3600)%24,m=Math.floor(total/60)%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+  function distanceText(){if(state.distance>=1000)return (state.distance/1000).toFixed(1)+' km';return Math.max(0,Math.floor(state.distance))+' m';}
+  function statusText(){if(state.finished)return ['到达公司','#168a8a'];if(state.stopped)return state.lightColor==='green'?['绿灯亮 · 确认起步','#36b37e']:['已停稳 · 等待绿灯','#ef5d54'];if(state.violationFlash>0)return ['闯灯 · 增加通勤时间','#ef5d54'];if(state.collisionFlash>0)return ['碰撞 · 减速恢复中','#ef5d54'];if(state.lightActive)return state.lightColor==='red'?['前方红灯 · 及时制动','#ef5d54']:['前方路口 · 留意信号','#168a8a'];if(state.brake&&state.speed<profiles[state.vehicle].speed)return ['制动中 · 松开恢复','#168a8a'];if(state.hazardActive)return ['障碍接近 · 左右绕行','#946322'];return ['道路畅通 · 注意前方','#168a8a'];}
+  function drawHud(){
+    rect(6,5,228,46,'#18313d',8);text('距公司',14,19,11,'#9ec2c9');text(distanceText(),12,40,18,'#fff','left',600);text(clockText(),226,20,14,'#fff','right',600);text(`${profiles[state.vehicle].name} ${Math.floor(state.speed)} km/h`,226,40,11,'#bed5d9','right');rect(8,54,224,4,'#fff',2);const done=1-state.distance/profiles[state.vehicle].route;rect(8,54,Math.max(1,224*done),4,'#36b37e',2);
+    const status=statusText();rect(10,62,220,19,status[1],6);text(status[0],120,76,11,'#fff','center',500);
+    rect(9,288,222,24,'#18313d',7);text('左绕行',12,304,11,'#e5f0ef');text('确认 制动/起步',120,304,11,'#fff','center');text('绕行右',227,304,11,'#e5f0ef','right');
+    if(state.collisionFlash>0)rect(92,122,56,8,'#e85d4c',4);if(state.violationFlash>0)rect(77,114,86,8,'#ef5d54',4);
+  }
+  function render(){drawBackdrop();drawRoad();drawCrosswalk();drawHazard();drawSignal();drawPlayer();drawHud();}
+  function updateDom(){const p=profiles[state.vehicle];$('#speedStat').textContent=p.speed;$('#distanceStat').textContent=(p.route/1000).toFixed(1);$('#collisionStat').textContent='+'+p.collision;$('#redStat').textContent='+'+p.red;$('#vehicleNote').textContent=p.note;document.querySelectorAll('[data-vehicle]').forEach(b=>b.classList.toggle('active',b.dataset.vehicle===state.vehicle));document.querySelectorAll('[data-scene]').forEach(b=>b.classList.toggle('active',b.dataset.scene===state.scene));document.querySelectorAll('[data-light]').forEach(b=>{b.classList.toggle('active',b.dataset.light===state.lightColor);b.classList.remove('red','yellow','green');if(b.dataset.light===state.lightColor)b.classList.add('active',state.lightColor);});}
+  function setScene(scene){state.scene=scene;state.brake=false;state.stopped=false;state.lightStoppedOnce=false;if(scene==='light'){state.hazardActive=false;state.lightActive=true;state.lightProgress=320;state.lightColor='red';}else{state.lightActive=false;state.lightProgress=0;state.hazardActive=true;state.hazardElapsedMs=0;state.hazardProgress=scene==='work'?260:180;state.hazardDuration=profiles[state.vehicle].hazard;state.hazardKind=scene==='work'?'work':state.vehicle==='walk'?'person':'vehicle';state.hazardLane=scene==='work'?0:(state.lane+1)%3;}updateDom();}
+  function resetRun(){const p=profiles[state.vehicle];state.speed=p.speed;state.distance=p.route;state.elapsedMs=0;state.penaltySec=0;state.scroll=0;state.lane=1;state.laneVisual=256;state.brake=false;state.stopped=false;state.finished=false;state.lightActive=false;state.lightProgress=0;state.lightStoppedOnce=false;state.hazardActive=true;state.hazardLane=2;state.hazardKind=state.vehicle==='walk'?'person':'vehicle';state.hazardProgress=220;state.hazardElapsedMs=550;state.hazardDuration=p.hazard;state.hazardWaitMs=0;state.collisionFlash=0;state.violationFlash=0;state.collisions=0;state.violations=0;state.perfects=0;state.scene='traffic';state.lightColor='red';updateDom();}
+  function confirmDown(event){if(event)event.preventDefault();if(state.finished)return;if(state.stopped){if(state.lightColor==='green'){state.stopped=false;state.lightStoppedOnce=true;state.brake=false;state.lightProgress=900;}return;}state.brake=true;}
+  function confirmUp(){state.brake=false;}
+  document.querySelectorAll('[data-vehicle]').forEach(b=>b.addEventListener('click',()=>{state.vehicle=b.dataset.vehicle;resetRun();}));
+  document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>setScene(b.dataset.scene)));
+  document.querySelectorAll('[data-light]').forEach(b=>b.addEventListener('click',()=>{state.lightColor=b.dataset.light;updateDom();}));
+  $('#left').addEventListener('click',()=>{state.lane=Math.max(0,state.lane-1);});$('#right').addEventListener('click',()=>{state.lane=Math.min(2,state.lane+1);});
+  const confirm=$('#confirm');confirm.addEventListener('pointerdown',e=>{confirmDown(e);if(confirm.setPointerCapture)confirm.setPointerCapture(e.pointerId);});['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(name=>confirm.addEventListener(name,confirmUp));
+  $('#collisionDemo').addEventListener('click',()=>{state.scene='traffic';state.lightActive=false;state.hazardActive=true;state.hazardLane=state.lane;state.hazardDuration=profiles[state.vehicle].hazard;state.hazardProgress=970;state.hazardElapsedMs=state.hazardDuration*.97;state.hazardKind=state.vehicle==='walk'?'person':'vehicle';updateDom();});
+  $('#avoidDemo').addEventListener('click',()=>{state.scene='traffic';state.lightActive=false;state.hazardActive=true;state.hazardLane=(state.lane+1)%3;state.hazardDuration=profiles[state.vehicle].hazard;state.hazardProgress=600;state.hazardElapsedMs=state.hazardDuration*.6;state.hazardKind=state.vehicle==='walk'?'person':'vehicle';updateDom();});
+  $('#reset').addEventListener('click',resetRun);
+  window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='ArrowLeft'&&!e.repeat)state.lane=Math.max(0,state.lane-1);if(e.code==='ArrowRight'&&!e.repeat)state.lane=Math.min(2,state.lane+1);if(e.code==='Space'&&!e.repeat)confirmDown(e);});window.addEventListener('keyup',e=>{if(e.code==='Space')confirmUp();});window.addEventListener('blur',confirmUp);
+  function step(dt){const p=profiles[state.vehicle];if(state.collisionFlash>0)state.collisionFlash=Math.max(0,state.collisionFlash-dt);if(state.violationFlash>0)state.violationFlash=Math.max(0,state.violationFlash-dt);if(state.finished)return;state.elapsedMs+=dt;
+    const target=state.brake?0:p.speed,rate=state.brake?p.brake:p.accel,diff=target-state.speed,delta=rate*dt/1000;state.speed=diff<0?Math.max(target,state.speed-delta):Math.min(target,state.speed+delta);
+    const moveRatio=p.speed>0?state.speed/p.speed:0;const movementMs=dt*moveRatio;state.laneVisual+=clamp(state.lane*256-state.laneVisual,-dt*256/250,dt*256/250);
+    if(state.lightActive){state.lightEventElapsed+=dt;if(!state.stopped){state.lightProgress=Math.min(1000,state.lightProgress+movementMs*1000/p.approach);if(state.brake&&state.lightColor==='red'&&state.lightProgress>=120&&state.speed<=.5){state.stopped=true;state.speed=0;state.lightStoppedOnce=true;}
+        if(state.lightProgress>=1000){if(state.lightColor==='red'){state.violations++;state.penaltySec+=p.red;state.violationFlash=1200;}else if(state.lightStoppedOnce)state.perfects++;state.lightActive=false;state.stopped=false;state.scene='traffic';state.hazardActive=false;updateDom();}}
+    }else if(state.hazardActive){state.hazardElapsedMs+=movementMs;state.hazardProgress=Math.min(1000,state.hazardElapsedMs*1000/state.hazardDuration);if(state.hazardProgress>=1000){if(state.hazardLane===state.lane){state.collisions++;state.penaltySec+=p.collision;state.collisionFlash=1000;state.speed=p.speed*p.slow;}else state.perfects++;state.hazardActive=false;state.hazardWaitMs=0;}}
+    else if(movementMs>0){state.hazardWaitMs+=movementMs;if(state.hazardWaitMs>=p.hazard){state.hazardActive=true;state.hazardWaitMs=0;state.hazardProgress=0;state.hazardElapsedMs=0;state.hazardDuration=p.hazard;state.hazardLane=(state.lane+1+(state.perfects%2))%3;state.hazardKind=state.scene==='work'?'work':state.vehicle==='walk'?'person':'vehicle';}}
+    if(!state.stopped&&state.speed>0){state.distance=Math.max(0,state.distance-state.speed*dt/3600*1000*20);state.scroll+=dt/1000*50*moveRatio;if(state.distance===0){state.finished=true;state.speed=0;state.hazardActive=false;state.lightActive=false;}}
+  }
+  let last=performance.now();function frame(now){const dt=Math.min(50,Math.max(0,now-last));last=now;step(dt);render();requestAnimationFrame(frame);}updateDom();render();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+project-id: yi-zhu-xiang
+updated: 2026-11-18
+assets:
+  - id: burning-v1-source
+    screen-id: burning
+    type: page-source
+    state: default
+    version: 1
+    status: generated
+    approved: true
+    path: assets/pages/burning-v1-source.jpg
+    size: { width: 864, height: 1152 }
+    notes: 无字底板，3:4 生图原片。燃烧页基准已批准。
+  - id: burning-v1
+    screen-id: burning
+    type: page
+    state: default
+    version: 1
+    status: generated
+    approved: true
+    path: assets/pages/burning-v1.png
+    preview_path: assets/pages/burning-v1@3x.png
+    actual_size_preview: assets/pages/burning-v1-actual-size.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/burning.md
+  - id: idle-v1
+    screen-id: idle
+    type: page
+    state: default
+    version: 1
+    status: generated
+    approved: true
+    path: assets/pages/idle-v1.png
+    preview_path: assets/pages/idle-v1@3x.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/idle.md
+    notes: 从已批准燃烧页底板去烟、延长未燃香并后期排版。
+  - id: set-duration-v1
+    screen-id: set-duration
+    type: page
+    state: default
+    version: 1
+    status: generated
+    approved: true
+    path: assets/pages/set-duration-v1.png
+    preview_path: assets/pages/set-duration-v1@3x.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/set-duration.md
+    notes: 与待燃共用同一未燃香案，仅排版不同。
+  - id: burned-out-v1
+    screen-id: burned-out
+    type: page
+    state: default
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/burned-out-v1.png
+    preview_path: assets/pages/burned-out-v1@3x.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/burned-out.md
+    notes: 从已批准燃烧页底板去烟去香，皿中留短灰 stub。
+  - id: pages-overview-v1
+    type: contact-sheet
+    status: generated
+    approved: false
+    path: assets/pages/pages-overview-v1.png
+    size: { width: 1116, height: 444 }
+    notes: 待燃、设时、燃烧、已尽四页实际像素对照。
+  - id: burned-out-v2-source
+    screen-id: burned-out
+    type: page-source
+    state: default
+    version: 2
+    status: generated
+    approved: false
+    path: assets/pages/burned-out-v2-source.png
+    size: { width: 864, height: 1152 }
+    notes: 无字底板。在 v1 沙面上堆柔软灰白香灰与焦残，不覆盖 v1。
+  - id: burned-out-v2
+    screen-id: burned-out
+    type: page
+    state: default
+    version: 2
+    status: generated
+    approved: false
+    path: assets/pages/burned-out-v2.png
+    preview_path: assets/pages/burned-out-v2@3x.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/burned-out.md
+    notes: 排版与 v1 中文一致，仅加强皿中香灰。待确认。
+  - id: pages-overview-v2
+    type: contact-sheet
+    status: generated
+    approved: false
+    path: assets/pages/pages-overview-v2.png
+    size: { width: 1116, height: 444 }
+    notes: 待燃、设时、燃烧、已尽（v2 灰堆）四页实际像素对照。
+  - id: burned-out-v3-source
+    screen-id: burned-out
+    type: page-source
+    state: default
+    version: 3
+    status: generated
+    approved: true
+    path: assets/pages/burned-out-v3-source.png
+    size: { width: 864, height: 1152 }
+    notes: 无字底板。在 v2 基础上把灰堆压低加宽，不覆盖 v2。
+  - id: burned-out-v3
+    screen-id: burned-out
+    type: page
+    state: default
+    version: 3
+    status: generated
+    approved: true
+    path: assets/pages/burned-out-v3.png
+    preview_path: assets/pages/burned-out-v3@3x.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/burned-out.md
+    notes: 排版与 v1/v2 中文一致，灰堆更矮更宽。已批准。
+  - id: pages-overview-v3
+    type: contact-sheet
+    status: generated
+    approved: true
+    path: assets/pages/pages-overview-v3.png
+    size: { width: 1116, height: 444 }
+    notes: 待燃、设时、燃烧、已尽（v3 摊平灰堆）四页实际像素对照。
+  - id: burned-out-v4-source
+    screen-id: burned-out
+    type: page-source
+    state: default
+    version: 4
+    status: generated
+    approved: true
+    path: assets/pages/burned-out-v4-source.png
+    size: { width: 864, height: 1152 }
+    notes: 无字底板。在已批准的 v3 摊平灰堆顶留一小截香头出头，不覆盖 v3。
+  - id: burned-out-v4
+    screen-id: burned-out
+    type: page
+    state: default
+    version: 4
+    status: generated
+    approved: true
+    path: assets/pages/burned-out-v4.png
+    preview_path: assets/pages/burned-out-v4@3x.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/burned-out.md
+    notes: 排版不变，仅在灰堆上露出一小截香头。已批准。
+  - id: pages-overview-v4
+    type: contact-sheet
+    status: generated
+    approved: true
+    path: assets/pages/pages-overview-v4.png
+    size: { width: 1116, height: 444 }
+    notes: 待燃、设时、燃烧、已尽（v4 香头出头）四页实际像素对照。
+
+  - id: burning-paused-v1-source
+    screen-id: burning
+    type: page-source
+    state: paused
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/burning-paused-v1-source.png
+    size: { width: 720, height: 960 }
+    notes: 无字底板。由已批准燃烧页去烟，并将火芯重着色为冷灰香头。不覆盖 burning-v1。
+
+  - id: burning-paused-v1
+    screen-id: burning
+    type: page
+    state: paused
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/burning-paused-v1.png
+    preview_path: assets/pages/burning-paused-v1@3x.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/burning.md
+    notes: 构图与香长冻结在 burning-v1 中段。底栏「12:36」与「已暂停 · 确认续燃」。待确认。
+
+  - id: igniting-v1-source
+    screen-id: burning
+    type: page-source
+    state: igniting
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/igniting-v1-source.png
+    size: { width: 720, height: 960 }
+    notes: 无字底板。满长未燃香，小火苗接触香头。不覆盖 idle-v1 / set-duration-v1。
+
+  - id: igniting-v1
+    screen-id: burning
+    type: page
+    state: igniting
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/igniting-v1.png
+    preview_path: assets/pages/igniting-v1@3x.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 720, height: 960 }
+    prompt: prompts/pages/igniting.md
+    notes: 点燃过渡的代表静态帧（火苗接触香头）。不成单独页面。待确认。
+
+  - id: igniting-keyframes-v1
+    screen-id: burning
+    type: contact-sheet
+    state: igniting
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/igniting-keyframes-v1.png
+    preview_path: assets/pages/igniting-keyframes-v1@preview.png
+    size: { width: 1576, height: 468 }
+    preview_size: { width: 2296, height: 688 }
+    notes: 六帧横向关键帧（未燃、接触、红亮、退火、红炭轻烟、进入计时）。图注标明设计预览、已放慢，并非设备运行速度。
+
+  - id: igniting-preview-v1
+    screen-id: burning
+    type: motion-preview
+    state: igniting
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/igniting-preview-v1.gif
+    preview_path: assets/pages/igniting-preview-v1@2x.gif
+    size: { width: 240, height: 320 }
+    preview_size: { width: 480, height: 640 }
+    notes: >
+      可播放设计预览，约 3.2 秒（40 帧，80ms，末帧停留 400ms，循环）。
+      展示火苗轻摆、退火与烟渐显。不是设备运行速度；设备目标仍为已批准的约 0.8 秒。
+
+  - id: burning-loop-v1
+    screen-id: burning
+    type: motion-preview
+    state: default
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/burning-loop-v1.gif
+    preview_path: assets/pages/burning-loop-v1@2x.gif
+    still: assets/pages/burning-loop-v1.png
+    still_preview: assets/pages/burning-loop-v1@3x.png
+    source: assets/pages/burning-loop-v1-source.png
+    size: { width: 240, height: 320 }
+    preview_size: { width: 480, height: 640 }
+    prompt: prompts/pages/burning-motion.md
+    notes: >
+      近实时循环设计预览，约 7.2 秒（72 帧，100ms，循环）。
+      香长冻结在已批准中段「12:36」，只看持续轻烟与红色火芯明暗起伏。
+      不是点火过渡，也不是加速烧完。待确认。
+
+  - id: burning-progress-v1
+    screen-id: burning
+    type: motion-preview
+    state: default
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/burning-progress-v1.gif
+    preview_path: assets/pages/burning-progress-v1@2x.gif
+    size: { width: 240, height: 320 }
+    preview_size: { width: 480, height: 640 }
+    prompt: prompts/pages/burning-motion.md
+    notes: >
+      加速燃烧预览，约 4.8 秒走完 25:00→00:40（48 帧，100ms，循环）。
+      原始画幅与设备一致，不含图注。必须与 labeled 版或关键帧图注一并审看，避免误认为几秒烧完。待确认。
+
+  - id: burning-progress-v1-labeled
+    screen-id: burning
+    type: motion-preview
+    state: default
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/burning-progress-v1-labeled.gif
+    preview_path: assets/pages/burning-progress-v1-labeled@2x.gif
+    size: { width: 240, height: 356 }
+    preview_size: { width: 480, height: 688 }
+    prompt: prompts/pages/burning-motion.md
+    notes: >
+      与 burning-progress-v1 相同的加速序列，底部加栏「加速预览 · 非实时 · 实际按计时缓慢缩短」。
+      画幅高于 240×320，仅供审看，不是设备画面。待确认。
+
+  - id: burning-motion-keyframes-v1
+    screen-id: burning
+    type: contact-sheet
+    state: default
+    version: 1
+    status: generated
+    approved: false
+    path: assets/pages/burning-motion-keyframes-v1.png
+    preview_path: assets/pages/burning-motion-keyframes-v1@preview.png
+    size: { width: 1064, height: 918 }
+    preview_size: { width: 1436, height: 1239 }
+    notes: >
+      两行关键帧：上行近实时循环（香长冻结 12:36，看烟与火芯）；
+      下行加速燃烧 25:00→00:40，每帧标明「加速」。页脚声明实际按计时缓慢缩短。待确认。

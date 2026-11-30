@@ -1,0 +1,27 @@
+Backup time: 2026-11-19 11:24:55-11:29:37 CST (Asia/Shanghai)
+Taken before writing 一炷香 ash-smoke-v2. Existing backups were left in place.
+Machine: chenchadeMini
+Port: /dev/cu.usbmodem101
+USB: Espressif USB JTAG/serial debug unit, serial 4C:11:AE:2F:73:BC
+Chip: ESP32-C3 (QFN32) revision v1.1
+Features: WiFi, BLE, Embedded Flash 8MB (XMC), crystal 40MHz
+MAC: 4c:11:ae:2f:73:bc
+Flash ID manufacturer 0x20 device 0x4017 size 8MB
+Secure Boot: Disabled
+Flash Encryption: Disabled
+
+On-site partition table at 0x8000 (read this session, not assumed):
+  nvs       data nvs      0x9000   0x5000
+  otadata   data ota      0xe000   0x2000
+  factory   app  factory  0x10000  0x300000
+  cardid    data nvs      0x356000 0x4000
+  coredump  data coredump 0x35a000 0x10000
+Only app partition is factory. otadata both copies CRC-invalid, bootloader uses factory. otadata was read for evidence and not modified.
+
+SHA256SUMS:
+538af731a149ca7fd5eeae754345b586e05851aff122082ef353dfde61e5df93  partition-table-0x8000.bin  4096
+f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  otadata-0xe000.bin  8192
+aae8799120128026a51e3194ba006de9a4109cdcec78ca202da43f661da50129  factory-app-0x10000.bin  3145728
+
+Current factory image prefix (547568 bytes) sha256 fe1efffc31b652be3ef0864093ebf8de472955f3a30be3ee94963901a351a5de
+matches the 一炷香 firmware installed earlier today. Full partition sha differs because the 3MiB slot includes trailing data after the image.

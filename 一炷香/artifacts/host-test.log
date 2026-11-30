@@ -1,0 +1,5 @@
+command: make test
+exit follows the ok line
+./host/test_yzx
+ok
+exit:0

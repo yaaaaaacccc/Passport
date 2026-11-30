@@ -1,0 +1,37 @@
+ESP-ROM:esp32c3-eco7-20230720
+Build:Jul 20 2023
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xa (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40380832
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x110c
+load:0x403cbf10,len:0xb54
+load:0x403ce710,len:0x2f9c
+entry 0x403cbf10
+I (109) cpu_start: Unicore app
+I (117) cpu_start: Pro cpu start user code
+I (117) cpu_start: cpu freq: 160000000 Hz
+I (117) app_init: Application information:
+I (117) app_init: Project name:     yizhuxiang
+I (117) app_init: App version:      d94550d-dirty
+I (118) app_init: Compile time:     Nov 18 2026 15:09:12
+I (118) app_init: ELF file SHA256:  0ec9e580b...
+I (118) app_init: ESP-IDF:          v5.5.3
+I (118) efuse_init: Min chip rev:     v0.3
+I (118) efuse_init: Max chip rev:     v1.99 
+I (118) efuse_init: Chip rev:         v1.1
+I (118) heap_init: Initializing. RAM available for dynamic allocation:
+I (118) heap_init: At 3FC93430 len 0002CBD0 (178 KiB): RAM
+I (119) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (119) heap_init: At 3FCDC710 len 0000294C (10 KiB): Retention RAM
+I (119) heap_init: At 50000020 len 00001FC8 (7 KiB): RTCRAM
+I (120) spi_flash: detected chip: generic
+I (120) spi_flash: flash io: dio
+I (120) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (120) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (121) main_task: Started on CPU0
+I (121) main_task: Calling app_main()
+I (121) yizhuxiang: 一炷香启动。候选分区未做现场核实，本程序不会擦除或烧录。
+I (252) yzx_lcd: ST7789P3 240x320 SPI2 80000000 Hz mode 0 invert 1 gap 0,0 mirror off
+I (252) yzx_key: 三键 ADC GPIO0 衰减 12dB，窗口与官方 BSP 相同，外部 10k 上拉
+I (257) yizhuxiang: free heap 299484 largest 163840

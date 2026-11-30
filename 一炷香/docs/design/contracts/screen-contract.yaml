@@ -1,0 +1,107 @@
+status: approved
+project-id: yi-zhu-xiang
+updated: 2026-11-18
+notes: >
+  样式契约、燃烧页基准、待燃、设时，以及已尽页 v4（摊平香灰加一小截香头）均已批准。
+  燃烧页的暂停态、点燃过渡，以及本次持续燃烧动效（冒烟 / 火芯起伏 / 香身缩短）均为新视觉，
+  approved: false，待用户确认；不覆盖已批准资产，也不把本次追加视为对暂停或点燃稿的批准。
+screens:
+  - id: burning
+    name: 燃烧
+    must-have: true
+    baseline: true
+    approved: true
+    purpose: 让时间被看见。香体、火芯和青烟是主视觉，数字只作附属。
+    prototype_state: default
+    prototype_remaining: "12:36"
+    asset: assets/pages/burning-v1.png
+    state_assets:
+      paused:
+        approved: false
+        purpose: 冻结剩余时长与燃烧进度，无火无烟，等待续燃或熄灭。
+        asset: assets/pages/burning-paused-v1.png
+        preview_path: assets/pages/burning-paused-v1@3x.png
+        source: assets/pages/burning-paused-v1-source.png
+        typography_overlay:
+          - { id: remaining, text: "12:36", color: "#5E7268", size: 14, y: 304, align: center }
+          - { id: status, text: "已暂停", color: "#1A3F31", size: 14, y: 317, align: center-group }
+          - { id: hint, text: " · 确认续燃", color: "#5E7268", size: 14, y: 317, align: center-group }
+        notes: >
+          构图与 burning-v1 相同，香长冻结在中段；火芯改为冷灰香头，青烟去掉。
+          底栏在冻结的 12:36 之下补「已暂停 · 确认续燃」，待确认。
+      igniting:
+        approved: false
+        purpose: 从满长未燃香点燃，经小火苗接触、香头红亮、明火消退后留下红炭与轻烟，再进入计时。
+        asset: assets/pages/igniting-v1.png
+        preview_path: assets/pages/igniting-v1@3x.png
+        source: assets/pages/igniting-v1-source.png
+        keyframes: assets/pages/igniting-keyframes-v1.png
+        keyframes_preview: assets/pages/igniting-keyframes-v1@preview.png
+        preview_gif: assets/pages/igniting-preview-v1.gif
+        preview_gif_2x: assets/pages/igniting-preview-v1@2x.gif
+        typography_overlay:
+          - { id: remaining, text: "25:00", color: "#5E7268", size: 14, y: 308, align: center, appears: "end-of-transition" }
+        notes: >
+          不成单独页面，是进入燃烧的过渡。香始终为满长，不画成燃烧中段。
+          GIF 为放慢后的设计预览，不是设备运行速度。待确认。
+    motion:
+      approved: false
+      purpose: >
+        持续燃烧时的轻烟、红色火芯（香头炭心，不是心形图标）与香身随剩余时长缩短。
+        不是再做一次点火过渡。
+      loop_gif: assets/pages/burning-loop-v1.gif
+      loop_gif_2x: assets/pages/burning-loop-v1@2x.gif
+      loop_still: assets/pages/burning-loop-v1.png
+      loop_still_3x: assets/pages/burning-loop-v1@3x.png
+      loop_source: assets/pages/burning-loop-v1-source.png
+      progress_gif: assets/pages/burning-progress-v1.gif
+      progress_gif_2x: assets/pages/burning-progress-v1@2x.gif
+      progress_labeled_gif: assets/pages/burning-progress-v1-labeled.gif
+      progress_labeled_gif_2x: assets/pages/burning-progress-v1-labeled@2x.gif
+      keyframes: assets/pages/burning-motion-keyframes-v1.png
+      keyframes_preview: assets/pages/burning-motion-keyframes-v1@preview.png
+      typography_overlay:
+        - { id: remaining, text: "12:36", color: "#5E7268", size: 14, y: 308, align: center, context: "mid-burn loop" }
+      notes: >
+        近实时循环约 7.2 秒，香长冻结在已批准中段（12:36 / tip y=173），只看烟与火芯。
+        加速预览约 4.8 秒走完 25:00→00:40，已加「加速」图注，实际运行按计时缓慢缩短。
+        烟为从当前香头锚点持续生成的行进波细缕，禁止整张烟图平移，禁止断根。
+        火芯为自然不完全熄灭的明暗起伏，不是规则硬切闪烁，也不是持续明火。
+        预览香头终点用视觉 stub（1x y≈226，3x y=678），浅于已批准 tip-y-burned=276；
+        12:36 锚在已批准 burning-v1 的 y=173，与线性公式算出的约 y=185 不一致，待审时记录，不悄悄改已批准契约。待确认。
+  - id: idle
+    name: 待燃
+    must-have: true
+    baseline: false
+    approved: true
+    purpose: 把设备变成一幅静物，并给出开始的入口。
+    prototype_state: default
+    asset: assets/pages/idle-v1.png
+    typography_overlay:
+      - { id: title, text: "一炷香", color: "#1A3F31", size: 16, x: 12, y: 16, align: left }
+      - { id: duration, text: "25 分钟", color: "#1A3F31", size: 20, y: 296, align: center }
+      - { id: hint, text: "确认设时", color: "#5E7268", size: 14, y: 313, align: center }
+  - id: set-duration
+    name: 设时
+    must-have: true
+    baseline: false
+    approved: true
+    purpose: 确认这一炷要烧多久，再点燃。
+    prototype_state: default
+    asset: assets/pages/set-duration-v1.png
+    typography_overlay:
+      - { id: step-minus, text: "−5", color: "#5E7268", size: 14, align: right-of-duration }
+      - { id: duration, text: "25 分钟", color: "#1A3F31", size: 20, y: 296, align: center }
+      - { id: step-plus, text: "+5", color: "#5E7268", size: 14, align: left-of-duration }
+      - { id: hint, text: "确认点燃", color: "#5E7268", size: 14, y: 313, align: center }
+  - id: burned-out
+    name: 已尽
+    must-have: true
+    baseline: false
+    approved: true
+    purpose: 给出结束感，并提供再来一次的路。
+    prototype_state: default
+    asset: assets/pages/burned-out-v4.png
+    typography_overlay:
+      - { id: epitaph, text: "一炷香已尽", color: "#1A3F31", size: 16, y: 67, align: center }
+      - { id: hint, text: "确认再燃 · 向下改时", color: "#5E7268", size: 14, y: 304, align: center }
