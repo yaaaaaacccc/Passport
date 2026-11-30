@@ -1,0 +1,39 @@
+#pragma once
+
+// P0 数值集中在这里，对应策划表。逻辑代码只引用这些名字。
+
+#define GAME_DEFAULT_SEED 20261110u
+
+#define GAME_BUDGET_SEC (30 * 60)
+#define GAME_START_HOUR 8
+#define GAME_START_MIN 30
+#define GAME_TRANSFER_SEC (2 * 60)
+
+#define GAME_LIGHT_PERFECT_SEC (-90)
+#define GAME_LIGHT_LATE_SEC (2 * 60)
+#define GAME_DODGE_HIT_SEC (2 * 60)
+#define GAME_DODGE_PERFECT_SEC (-60)
+#define GAME_POLICE_FAIL_SEC (4 * 60)
+#define GAME_POLICE_FINE 15
+#define GAME_BIKE_WORK_MIN 2
+
+#define GAME_LIGHT_GO_MS 2500
+#define GAME_LIGHT_WINDOW_MS 300
+#define GAME_LIGHT_LATE_GRACE_MS 1500
+#define GAME_DODGE_REACT_MS 700
+#define GAME_POLICE_WINDOW_MS 1800
+#define GAME_ASSIST_AFTER 2
+#define GAME_ASSIST_NUM 6
+#define GAME_ASSIST_DEN 5
+
+#define GAME_STAR3 90
+#define GAME_STAR2 75
+
+#define BTN_LEFT 0
+#define BTN_OK 1
+#define BTN_RIGHT 2
+
+#define GAME_DELTA_MAX 40
+#define GAME_NODE_COUNT 6
+#define GAME_EDGE_COUNT 8
+#define GAME_VEH_COUNT 3
