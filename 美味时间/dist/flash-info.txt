@@ -1,0 +1,5 @@
+File:    dist/meiwei-shijian-app.bin
+Offset:  0x10000 (factory partition, size 0x300000 / 3145728 bytes)
+Bytes:   307376
+Free:    2838352 bytes remaining in factory partition
+SHA-256: 2107c6c90e72e6c7e4c1e07753e28f00651aa4cebbfce063d3d429f3368b70d1

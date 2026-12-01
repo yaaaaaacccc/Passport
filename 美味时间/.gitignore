@@ -1,0 +1,7 @@
+.DS_Store
+host/test_mw
+host/preview
+preview-frames/*.ppm
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old

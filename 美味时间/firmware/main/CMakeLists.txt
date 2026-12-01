@@ -1,0 +1,30 @@
+set(CORE_SRCS
+    "../../src/mw_keys.c"
+    "../../src/mw_session.c"
+    "../../src/mw_sin.c"
+    "../../src/mw_font.c"
+    "../../src/mw_font_data.c"
+    "../../src/mw_draw.c"
+)
+
+idf_component_register(
+    SRCS
+        "app_main.c"
+        "board_display.c"
+        "board_input.c"
+        "board_battery.c"
+        "board_audio.c"
+        "board_store.c"
+        ${CORE_SRCS}
+    INCLUDE_DIRS
+        "."
+        "../../include"
+    REQUIRES
+        driver
+        esp_adc
+        esp_driver_i2c
+        esp_driver_i2s
+        esp_lcd
+        esp_timer
+        nvs_flash
+)
